@@ -19,7 +19,19 @@
         }
     }
 
-    // 6) Créer la fonction afficherXeno()..
+    // 8) Créer la fonction afficherAnimal()..
+    function afficherAnimal($petList){
+        foreach($petList as $pet){
+            echo '<article style="border-bottom: 3px solid black">';
+            echo '<h2>nom : '.$pet['name'].'</h2>';
+            echo '<p>espece : '.$pet['espece'].'</p>';
+            echo '<p>age : '.$pet['age'].' ans</p>';
+            echo '<p>propriétaire : '.$pet['propriétaire'].'</p>';
+            echo '</article>';
+        }
+    }
+
+    // 10) Créer la fonction afficherXeno()..
     function afficherXeno($xenoList){
         foreach($xenoList as $xeno){
             echo '<article style="border-bottom: 3px solid black">';
@@ -43,6 +55,7 @@
     <main>
         <?php
             afficherHumain($USERS_HUMAN);
+            afficherAnimal($USERS_PET);
             afficherXeno($USERS_XENO);
         ?>
     </main>
