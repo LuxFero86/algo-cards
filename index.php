@@ -18,6 +18,18 @@
             echo '</article>';
         }
     }
+
+    // 6) Créer la fonction afficherXeno()..
+    function afficherXeno($xenoList){
+        foreach($xenoList as $xeno){
+            echo '<article style="border-bottom: 3px solid black">';
+            echo '<h2>nom : '.$xeno['name'].'</h2>';
+            echo '<p>espece : '.$xeno['espece'].'</p>';
+            echo '<p>age : '.$xeno['age'].' ans</p>';
+            echo '<p>niveau de menace : '.$xeno['menace'].'</p>';
+            echo '</article>';
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -29,7 +41,10 @@
 </head>
 <body>
     <main>
-        <?php afficherHumain($USERS_HUMAN); ?>
+        <?php
+            afficherHumain($USERS_HUMAN);
+            afficherXeno($USERS_XENO);
+        ?>
     </main>
 </body>
 </html>
