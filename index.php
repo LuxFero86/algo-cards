@@ -42,6 +42,30 @@
             echo '</article>';
         }
     }
+
+    // 12) Créer une fonction profil()..
+    function profil($array){
+        $type = "";
+        foreach($array as $item){
+            switch($item['type']){
+                case 'humain':
+                    afficherHumain($array);
+                    break;
+                case 'animal de compagnie':
+                    afficherAnimal($array);
+                    break;
+                case 'Xeno':
+                    afficherXeno($array);
+                    break;
+                default:
+                    echo '<article style="border-bottom: 3px solid black">';
+                    echo '<p>Type de Profil non Existant</p>';
+                    echo '</article>';
+                    break;
+            }
+        break;
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -54,9 +78,9 @@
 <body>
     <main>
         <?php
-            afficherHumain($USERS_HUMAN);
-            afficherAnimal($USERS_PET);
-            afficherXeno($USERS_XENO);
+            profil($USERS_HUMAN);
+            profil($USERS_PET);
+            profil($USERS_XENO);
         ?>
     </main>
 </body>
