@@ -66,6 +66,13 @@
         break;
         }
     }
+
+    // 17) Créer une fonction profilAll()..
+    function profilAll($array){
+        foreach($array as $item){
+            profil($item);
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -78,9 +85,10 @@
 <body>
     <main>
         <?php
-            profil($USERS_HUMAN);
-            profil($USERS_PET);
-            profil($USERS_XENO);
+            // profil($USERS_HUMAN);
+            // profil($USERS_PET);
+            // profil($USERS_XENO);
+            profilAll($tabData);
         ?>
     </main>
 </body>
