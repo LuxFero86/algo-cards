@@ -1,0 +1,35 @@
+<?php
+    // 3) Dans index.php, faire un require once de data.php
+    require_once './data.php';
+
+    // 4) Créer une variable $tabData et lui assigner un tableau vide.
+    $tabData = [];
+
+    // 5) Ajouter à $tabData les constantes $USERS_HUMAN, $USERS_PET et $USERS_XENO 
+    array_push($tabData, $USERS_HUMAN, $USERS_PET, $USERS_XENO);
+
+    // 6) Créer la fonction afficherHumain()..
+    function afficherHumain($usersList){
+        foreach($usersList as $user){
+            echo '<article style="border-bottom: 3px solid black">';
+            echo '<h2>nom : '.$user['name'].'</h2>';
+            echo '<p>email : '.$user['email'].'</p>';
+            echo '<p>age : '.$user['age'].' ans</p>';
+            echo '</article>';
+        }
+    }
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP - PHP : Algorithmie</title>
+</head>
+<body>
+    <main>
+        <?php afficherHumain($USERS_HUMAN); ?>
+    </main>
+</body>
+</html>
